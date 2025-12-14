@@ -129,6 +129,17 @@
                 android:padding="12dp"
                 android:layout_marginTop="10dp"/>
 
+            <EditText
+                android:id="@+id/dl"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Driving License number"
+                android:textColor="@color/black"
+                android:textColorHint="@color/colorTextsecond"
+                android:background="@drawable/bg_edittex"
+                android:padding="12dp"
+                android:layout_marginTop="10dp"/>
+
 
 
 

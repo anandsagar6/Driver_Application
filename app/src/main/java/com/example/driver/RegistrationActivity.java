@@ -14,7 +14,6 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
-import com.bumptech.glide.Glide;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.*;
@@ -24,9 +23,9 @@ import java.util.HashMap;
 public class RegistrationActivity extends AppCompatActivity {
 
     private Spinner vehicleTypeSpinner, vehicleEmissionSpinner;
-    private EditText vehicleModelInput, vehicleColorInput, vehicleNumberInput;
+    private EditText vehicleModelInput, vehicleColorInput, vehicleNumberInput, dlInput;
     private Button registerBtn;
-    private ImageView bannerImage, profileImage; // 🔥 updated
+    private ImageView bannerImage, profileImage;
     private TextView tvGreeting;
 
     private DatabaseReference driverRef;
@@ -67,22 +66,30 @@ public class RegistrationActivity extends AppCompatActivity {
 
     private void initializeViews() {
         bannerImage = findViewById(R.id.imageViewBanner);
-        profileImage = findViewById(R.id.genderImageView); // 🔥 uses same id from XML
+        profileImage = findViewById(R.id.genderImageView);
+
         vehicleTypeSpinner = findViewById(R.id.vehicleTypeSpinner);
         vehicleEmissionSpinner = findViewById(R.id.vehicleEmissionSpinner);
+
         vehicleModelInput = findViewById(R.id.vehicleModelInput);
         vehicleColorInput = findViewById(R.id.vehicleColorInput);
         vehicleNumberInput = findViewById(R.id.vehicleNumberInput);
+        dlInput = findViewById(R.id.dl);
+
         registerBtn = findViewById(R.id.registerBtn);
         tvGreeting = findViewById(R.id.tvGreeting);
     }
 
     private void setupSpinners() {
         String[] vehicleTypes = {"Select Vehicle Type", "SUV", "Sedan", "Auto", "Bike", "Ambulance"};
-        vehicleTypeSpinner.setAdapter(new ArrayAdapter<>(this, R.layout.spinner_item, vehicleTypes));
+        ArrayAdapter<String> vehicleAdapter = new ArrayAdapter<>(this, R.layout.spinner_item, vehicleTypes);
+        vehicleAdapter.setDropDownViewResource(R.layout.spinner_dropdown_item);
+        vehicleTypeSpinner.setAdapter(vehicleAdapter);
 
         String[] emissionStandards = {"Select Emission Standard", "BS4", "BS6"};
-        vehicleEmissionSpinner.setAdapter(new ArrayAdapter<>(this, R.layout.spinner_item, emissionStandards));
+        ArrayAdapter<String> emissionAdapter = new ArrayAdapter<>(this, R.layout.spinner_item, emissionStandards);
+        emissionAdapter.setDropDownViewResource(R.layout.spinner_dropdown_item);
+        vehicleEmissionSpinner.setAdapter(emissionAdapter);
 
         vehicleTypeSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override public void onItemSelected(AdapterView<?> parent, View view, int pos, long id) { updateBannerImage(); }
@@ -113,20 +120,18 @@ public class RegistrationActivity extends AppCompatActivity {
                         String firstName = snapshot.child("firstName").getValue(String.class);
                         tvGreeting.setText(firstName != null ? "Hello " + firstName + "..." : "Hello Driver");
 
-                        // 🔥 Load Profile Photo
-                        String profileUrl = snapshot.child("documents").child("PROFILE").getValue(String.class);
-                        if (profileUrl != null) {
-                            Glide.with(RegistrationActivity.this)
-                                    .load(profileUrl)
-                                    .placeholder(R.drawable.user)
-                                    .circleCrop()
-                                    .into(profileImage);
+                        // Gender check
+                        String gender = snapshot.child("gender").getValue(String.class);
+
+                        if ("Female".equalsIgnoreCase(gender)) {
+                            profileImage.setImageResource(R.drawable.female);
                         } else {
-                            profileImage.setImageResource(R.drawable.user);
+                            profileImage.setImageResource(R.drawable.male);
                         }
                     }
 
-                    @Override public void onCancelled(DatabaseError error) {}
+                    @Override
+                    public void onCancelled(DatabaseError error) {}
                 });
     }
 
@@ -144,6 +149,7 @@ public class RegistrationActivity extends AppCompatActivity {
         vehicleInfo.put("vehicleColor", vehicleColorInput.getText().toString().trim());
         vehicleInfo.put("vehicleNumber", vehicleNumberInput.getText().toString().trim());
         vehicleInfo.put("emissionStandard", vehicleEmissionSpinner.getSelectedItem().toString());
+        vehicleInfo.put("dlNumber", dlInput.getText().toString().trim()); // 🔥 SAVE DL NUMBER
 
         registerBtn.setEnabled(false);
         registerBtn.setText("Registering...");
@@ -171,6 +177,7 @@ public class RegistrationActivity extends AppCompatActivity {
         if (empty(vehicleModelInput)) return errorField(vehicleModelInput);
         if (empty(vehicleColorInput)) return errorField(vehicleColorInput);
         if (empty(vehicleNumberInput)) return errorField(vehicleNumberInput);
+        if (empty(dlInput)) return errorField(dlInput); // 🔥 DL validation
         return true;
     }
 

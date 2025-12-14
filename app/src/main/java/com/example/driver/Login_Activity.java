@@ -191,14 +191,10 @@ public class Login_Activity extends AppCompatActivity {
                         Boolean imageUploaded = snapshot.child("image_uploaded").getValue(Boolean.class);
                         Boolean isRegistered = snapshot.child("isRegistered").getValue(Boolean.class);
 
-                        if (imageUploaded == null) imageUploaded = false;
+
                         if (isRegistered == null) isRegistered = false;
 
-                        if (!imageUploaded) {
-                            // First task → upload photos
-                            Toast.makeText(Login_Activity.this, "Please upload documents", Toast.LENGTH_LONG).show();
-                            navigateTo(PhotosActivity.class);
-                        }
+
                         else if (!isRegistered) {
                             // Next step → fill vehicle details
                             Toast.makeText(Login_Activity.this, "Please complete registration", Toast.LENGTH_LONG).show();

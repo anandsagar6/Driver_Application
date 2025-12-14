@@ -1,0 +1,42 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="512dp"
+    android:height="512dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+
+    <!-- Soft outer shadow -->
+    <path
+        android:fillColor="#336CC36B"
+        android:fillAlpha="0.25"
+        android:pathData="M256,20c130,0 236,106 236,236s-106,236 -236,236S20,386 20,256 126,20 256,20z" />
+
+    <!-- Main circle -->
+    <path
+        android:fillColor="#6CC36B"
+        android:pathData="M256,40c119.4,0 216,96.6 216,216s-96.6,216 -216,216S40,375.4 40,256 136.6,40 256,40z" />
+
+    <!-- Inner glossy highlight -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.15"
+        android:pathData="M256,40c-90,0 -168,60 -198,144 35,-30 90,-50 150,-50 65,0 122,30 160,75 10,-20 18,-45 18,-70 -20,-56 -72,-99 -130,-99z" />
+
+    <!-- Check mark with soft shadow -->
+    <path
+        android:fillColor="#2E7D32"
+        android:fillAlpha="0.25"
+        android:pathData="M365,180l-140,140 -60,-60"
+        android:strokeWidth="45"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Check mark -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="45"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M365,180l-140,140 -60,-60" />
+
+</vector>

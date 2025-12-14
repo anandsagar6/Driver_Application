@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:background="@drawable/gradient_background"
+    tools:context=".SetupYourAccountActivity">
+
+    <!-- Decorative top accent -->
+    <View
+        android:layout_width="120dp"
+        android:layout_height="4dp"
+        android:background="@drawable/rounded_accent"
+        android:layout_marginTop="32dp"
+        android:layout_marginBottom="20dp"/>
+
+    <!-- Illustration with shadow/elevation -->
+    <FrameLayout
+        android:layout_width="180dp"
+        android:layout_height="180dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/circle_background"
+        android:elevation="8dp"
+        android:translationZ="8dp">
+
+        <ImageView
+            android:id="@+id/setupIcon"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:src="@drawable/logo"
+            android:layout_gravity="center"
+            />
+
+    </FrameLayout>
+
+    <!-- Title with better typography -->
+    <TextView
+        android:id="@+id/titleText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Setup Your Account"
+        android:textColor="#1F2937"
+        android:textStyle="bold"
+        android:textSize="28sp"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0.02"
+        android:layout_marginTop="32dp"/>
+
+    <!-- Subtitle with better spacing and readability -->
+    <TextView
+        android:id="@+id/subTitle"
+        android:layout_width="320dp"
+        android:layout_height="wrap_content"
+        android:text="Complete your profile to start driving and accepting ride requests."
+        android:gravity="center"
+        android:textColor="#6B7280"
+        android:textSize="16sp"
+        android:lineSpacingExtra="4dp"
+        android:fontFamily="sans-serif"
+        android:layout_marginTop="16dp"
+        android:paddingHorizontal="16dp"/>
+
+    <!-- Feature list with icons -->
+    <LinearLayout
+        android:layout_width="320dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="32dp"
+        android:padding="16dp"
+        android:background="@drawable/rounded_card"
+        android:elevation="2dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="12dp">
+
+            <!-- Removed tint to show your custom verified image as-is -->
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/verified"
+                android:layout_marginEnd="12dp"/>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Verified driver profile"
+                android:textColor="#374151"
+                android:textSize="14sp"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="12dp">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/verified"
+                android:layout_marginEnd="12dp"/>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Instant ride requests"
+                android:textColor="#374151"
+                android:textSize="14sp"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/verified"
+                android:layout_marginEnd="12dp"/>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Secure payment setup"
+                android:textColor="#374151"
+                android:textSize="14sp"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Spacer to push button to bottom -->
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
+
+    <!-- Modern button with icon and shadow -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/setupButton"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="Continue Setup"
+        android:textSize="16sp"
+        android:textColor="#FFFFFF"
+        android:fontFamily="sans-serif-medium"
+        app:icon="@drawable/arrow"
+        app:iconGravity="end"
+        app:iconPadding="8dp"
+        app:cornerRadius="16dp"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginBottom="50dp"
+        app:elevation="4dp"
+        style="@style/Widget.MaterialComponents.Button"
+        app:backgroundTint="#3B82F6"/>
+
+
+</LinearLayout>

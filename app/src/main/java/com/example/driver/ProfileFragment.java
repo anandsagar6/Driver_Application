@@ -104,37 +104,36 @@ public class ProfileFragment extends Fragment {
 
                 String name = snapshot.child("firstName").getValue(String.class);
                 String email = snapshot.child("email").getValue(String.class);
-
-                // AWS URL saved in Firebase
-                String profileUrl = snapshot.child("documents").child("PROFILE").getValue(String.class);
+                String gender = snapshot.child("gender").getValue(String.class);  // 🔥 Get gender
 
                 tvName.setText(name != null ? name : "User");
                 tvEmail.setText(email != null ? email : "No Email");
 
-                // ---- 🔥 Rounded Image Loading (only change here) ----
+                // ---- 🔥 Rounded image + Gender-based profile photo ----
                 RequestOptions requestOptions = new RequestOptions()
                         .transform(new RoundedCorners(40))
-                        .placeholder(R.drawable.user)
-                        .error(R.drawable.user);
+                        .placeholder(R.drawable.male)  // default
+                        .error(R.drawable.male);
 
-                if (profileUrl != null && !profileUrl.isEmpty()) {
+                int imageRes;
 
-                    Glide.with(requireContext())
-                            .load(profileUrl)
-                            .apply(requestOptions)
-                            .into(ivProfileImage);
-
+                if (gender != null && gender.equalsIgnoreCase("Female")) {
+                    imageRes = R.drawable.female;  // your female image
                 } else {
-                    Glide.with(requireContext())
-                            .load(R.drawable.user)
-                            .apply(requestOptions)
-                            .into(ivProfileImage);
+                    imageRes = R.drawable.male;   // your male image
                 }
-                // ------------------------------------------------------
+
+                Glide.with(requireContext())
+                        .load(imageRes)
+                        .apply(requestOptions)
+                        .into(ivProfileImage);
+
+                // -------------------------------------------------------
             }
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {}
         });
     }
+
 }

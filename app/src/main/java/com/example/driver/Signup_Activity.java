@@ -223,7 +223,7 @@ public class Signup_Activity extends AppCompatActivity {
                     showSignupNotification();
                     Toast.makeText(this, "Signup Successful 🎉", Toast.LENGTH_SHORT).show();
 
-                    startActivity(new Intent(this, PhotosActivity.class));
+                    startActivity(new Intent(this, SetupYourAccountActivity.class));
                     finish();
                 });
     }

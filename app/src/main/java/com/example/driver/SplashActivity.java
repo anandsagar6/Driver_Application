@@ -31,9 +31,7 @@ public class SplashActivity extends AppCompatActivity {
         fadeIn.setDuration(ANIMATION_DURATION);
         tagline.startAnimation(fadeIn);
 
-        FirebaseAuth auth = FirebaseAuth.getInstance();
-        FirebaseUser currentUser = auth.getCurrentUser();
-
+        FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
         long startTime = System.currentTimeMillis();
 
         new Handler().postDelayed(() -> {
@@ -47,50 +45,49 @@ public class SplashActivity extends AppCompatActivity {
 
     private void checkUserStatus(long startTime) {
         String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
-        DatabaseReference driverRef = FirebaseDatabase.getInstance().getReference("drivers").child(uid).child("info");
+        DatabaseReference driverRef = FirebaseDatabase.getInstance()
+                .getReference("drivers")
+                .child(uid)
+                .child("info");
 
         driverRef.get().addOnSuccessListener(snapshot -> {
 
-            boolean imagesUploaded = false;
-            boolean isRegistered = false;
-
-            if (snapshot.child("image_uploaded").exists())
-                imagesUploaded = snapshot.child("image_uploaded").getValue(Boolean.class);
-
-            if (snapshot.child("isRegistered").exists())
-                isRegistered = snapshot.child("isRegistered").getValue(Boolean.class);
-
-            long elapsedTime = System.currentTimeMillis() - startTime;
-            long remainingTime = SPLASH_TIME - elapsedTime;
-
             Runnable nextAction;
 
-            if (!imagesUploaded) {
-                nextAction = () -> goToActivityWithAnimation(PhotosActivity.class);
-            } else if (!isRegistered) {
+            // If node doesn't exist or no registration info → send to registration
+            if (!snapshot.exists() || !snapshot.hasChild("isRegistered")) {
+                nextAction = () -> goToActivityWithAnimation(RegistrationActivity.class);
+                runWithDelay(nextAction, startTime);
+                return;
+            }
+
+            Boolean isRegistered = snapshot.child("isRegistered").getValue(Boolean.class);
+            if (isRegistered == null) isRegistered = false;
+
+            if (!isRegistered) {
                 nextAction = () -> goToActivityWithAnimation(RegistrationActivity.class);
             } else {
                 nextAction = () -> goToActivityWithAnimation(DashBoard.class);
             }
 
-            if (remainingTime > 0) {
-                new Handler().postDelayed(nextAction, remainingTime);
-            } else {
-                nextAction.run();
-            }
+            runWithDelay(nextAction, startTime);
 
         }).addOnFailureListener(e -> goWithDelay(Login_Activity.class, startTime));
     }
 
-    private void goWithDelay(Class<?> cls, long startTime) {
+    private void runWithDelay(Runnable action, long startTime) {
         long elapsedTime = System.currentTimeMillis() - startTime;
         long remainingTime = SPLASH_TIME - elapsedTime;
 
         if (remainingTime > 0) {
-            new Handler().postDelayed(() -> goToActivityWithAnimation(cls), remainingTime);
+            new Handler().postDelayed(action, remainingTime);
         } else {
-            goToActivityWithAnimation(cls);
+            action.run();
         }
+    }
+
+    private void goWithDelay(Class<?> cls, long startTime) {
+        runWithDelay(() -> goToActivityWithAnimation(cls), startTime);
     }
 
     private void goToActivityWithAnimation(Class<?> cls) {
